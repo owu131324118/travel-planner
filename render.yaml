@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: tabi-no-yohaku
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false

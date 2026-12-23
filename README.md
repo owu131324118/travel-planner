@@ -13,11 +13,9 @@ Node.jsを使う場合は `npm run start:local` で起動できます。`OPENAI_
 
 ## Renderへのデプロイ
 
-1. Renderで「New +」→「Web Service」を選び、GitHubアカウントを接続して `owu131324118/travel-planner` へのアクセスを許可します。リポジトリは非公開のため、GitHub連携を使って選択してください。
-2. RuntimeはNode、Build Commandは `npm install`、Start Commandは `npm start` にします。
-3. Environment Variablesに `OPENAI_API_KEY` を登録します。`OPENAI_MODEL` は省略すると `gpt-6-luna` が使われます。
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/owu131324118/travel-planner)
 
-Renderでは `.env` を使わず、ダッシュボードのEnvironment Variablesに設定してください。
+ボタンからRender Blueprintを作成し、`OPENAI_API_KEY` を入力してデプロイします。Renderでは `.env` を使わず、キーはRenderの環境変数として登録してください。
 
 ## できること
 
