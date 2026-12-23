@@ -9,7 +9,15 @@ OpenAI APIで旅行条件に合わせた国内旅行プランを作る、小さ�
 3. `.env` の `OPENAI_API_KEY` を自分のAPIキーに置き換えます。
 4. `python3 server.py` を実行し、ブラウザで `http://localhost:8080` を開きます。
 
-Node.jsを使う場合は `npm start` でも起動できます。`OPENAI_MODEL` と `PORT` は `.env` で変更できます。初期モデルは `gpt-6-luna` です。API利用にはOpenAI PlatformのAPIキーと利用可能なAPIクレジットが必要です。
+Node.jsを使う場合は `npm run start:local` で起動できます。`OPENAI_MODEL` と `PORT` は `.env` で変更できます。初期モデルは `gpt-6-luna` です。API利用にはOpenAI PlatformのAPIキーと利用可能なAPIクレジットが必要です。
+
+## Renderへのデプロイ
+
+1. Renderで「New +」→「Web Service」を選び、GitHubアカウントを接続して `owu131324118/travel-planner` へのアクセスを許可します。リポジトリは非公開のため、GitHub連携を使って選択してください。
+2. RuntimeはNode、Build Commandは `npm install`、Start Commandは `npm start` にします。
+3. Environment Variablesに `OPENAI_API_KEY` を登録します。`OPENAI_MODEL` は省略すると `gpt-6-luna` が使われます。
+
+Renderでは `.env` を使わず、ダッシュボードのEnvironment Variablesに設定してください。
 
 ## できること
 

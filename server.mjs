@@ -151,4 +151,4 @@ const server = createServer(async (req, res) => {
   }
 });
 
-server.listen(port, () => console.log(`旅の余白 is running at http://localhost:${port}`));
+server.listen(port, '0.0.0.0', () => console.log(`旅の余白 is running at http://0.0.0.0:${port}`));
