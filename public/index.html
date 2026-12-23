@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f1">
+  <meta name="description" content="行きたい気分と旅の条件から、あなただけの旅行プランをAIが提案します。">
+  <title>旅の余白 | あなたらしい旅をつくる</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600;700&display=swap');
+    :root{--ink:#263c34;--muted:#78837c;--green:#385e4d;--green-dark:#254638;--paper:#f7f6f1;--white:#fffefa;--line:#e8e8df;--sage:#e8eee8;--orange:#dc805f;--shadow:0 16px 44px #3446370c}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans','Noto Sans JP',sans-serif;font-size:14px}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1240px;margin:auto;padding:0 42px}.topbar{height:76px;border-bottom:1px solid #e8e8df9c;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none}.brand-mark{width:34px;height:34px;border-radius:50% 50% 50% 8px;background:var(--green);display:grid;place-items:center;color:white;font-family:'Noto Serif JP';font-size:16px;transform:rotate(-8deg)}.brand-name{font-family:'Noto Serif JP',serif;font-weight:700;font-size:18px;letter-spacing:.09em}.top-note{font-size:11px;color:var(--muted);letter-spacing:.09em}.hero{padding:48px 0 34px;display:flex;align-items:flex-end;justify-content:space-between;gap:30px}.eyebrow{font-size:10px;letter-spacing:.2em;font-weight:700;color:#819180;text-transform:uppercase;display:flex;align-items:center;gap:10px}.eyebrow:before{content:'';width:24px;height:1px;background:#98a898}.hero h1{font-family:'Noto Serif JP',serif;font-size:clamp(32px,4vw,48px);font-weight:500;letter-spacing:.045em;line-height:1.45;margin:12px 0 8px}.hero h1 em{font-style:normal;color:var(--green)}.hero p{margin:0;color:#77827a;font-size:13px;line-height:1.9}.hero-stamp{align-self:center;display:flex;align-items:center;gap:12px;padding:13px 17px;border:1px solid #e3e7df;border-radius:99px;color:#78867b;font-size:11px;white-space:nowrap}.spark{width:26px;height:26px;border-radius:50%;background:#edf1e9;display:grid;place-items:center;color:#70836f;font-size:14px}.workspace{display:grid;grid-template-columns:355px minmax(0,1fr);gap:25px;align-items:start;padding-bottom:74px}.form-card,.result-card{background:var(--white);border:1px solid #ecece5;border-radius:18px;box-shadow:var(--shadow)}.form-card{padding:24px 24px 22px;position:sticky;top:18px}.form-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:19px}.form-heading h2{margin:0;font-family:'Noto Serif JP';font-size:18px;font-weight:600}.required-note{color:#9aa39b;font-size:10px}.field{margin-bottom:17px}.label-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.label{font-size:11px;font-weight:700;color:#4d5e53;letter-spacing:.045em}.optional{font-size:10px;color:#a0a69e}.field input,.field select{width:100%;height:43px;padding:0 12px;border:1px solid #e6e8e1;border-radius:9px;background:#fffefa;color:var(--ink);outline:none;font-size:12px;transition:border .15s,box-shadow .15s}.field input::placeholder{color:#b5b9b2}.field input:focus,.field select:focus{border-color:#93aa96;box-shadow:0 0 0 3px #eaf0e9}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}.input-wrap{position:relative}.input-wrap input{padding-right:43px}.input-suffix{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#909b91;font-size:11px;pointer-events:none}.themes{display:flex;flex-wrap:wrap;gap:7px}.theme{position:relative}.theme input{position:absolute;opacity:0;pointer-events:none}.theme span{display:block;padding:7px 10px;border:1px solid #e8e9e2;border-radius:99px;color:#788078;background:#fffefa;font-size:10px;cursor:pointer;transition:.15s}.theme input:checked+span{background:#eaf0e9;border-color:#bfcebf;color:#385e4d}.theme input:focus-visible+span{outline:2px solid #77957f;outline-offset:2px}.submit{width:100%;height:49px;margin-top:5px;border:0;border-radius:10px;background:var(--green);color:white;font-weight:600;font-size:13px;letter-spacing:.04em;display:flex;align-items:center;justify-content:center;gap:9px;transition:background .2s,transform .2s}.submit:hover{background:var(--green-dark);transform:translateY(-1px)}.submit:disabled{opacity:.72;cursor:wait;transform:none}.arrow{font-size:17px;font-weight:400}.privacy{margin:12px 0 0;text-align:center;color:#a1a79e;font-size:9px;letter-spacing:.02em}.result-card{min-height:550px;overflow:hidden}.result-empty{min-height:550px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:50px 24px}.landscape{width:128px;height:110px;position:relative;margin-bottom:24px}.sun{position:absolute;top:8px;right:20px;width:32px;height:32px;background:#eed5a2;border-radius:50%}.hill{position:absolute;bottom:8px;width:105px;height:63px;border-radius:70% 70% 0 0;transform:rotate(-8deg);background:#dce6dc}.hill.two{width:89px;height:52px;left:42px;bottom:5px;transform:rotate(11deg);background:#b9cdbb}.hill.three{width:60px;height:38px;left:16px;bottom:5px;transform:rotate(17deg);background:#92b19d}.path{position:absolute;z-index:1;bottom:0;left:57px;width:37px;height:52px;background:#f6f4eb;clip-path:polygon(43% 0,58% 0,100% 100%,0 100%)}.empty-kicker{font-size:10px;letter-spacing:.19em;color:#91a08f;font-weight:700}.empty-title{font-family:'Noto Serif JP';font-size:22px;font-weight:500;line-height:1.7;margin:10px 0 8px}.empty-copy{color:#8d978f;font-size:11px;line-height:1.9;margin:0;max-width:340px}.suggestions{display:flex;justify-content:center;gap:8px;margin-top:24px;flex-wrap:wrap}.suggestion{border:1px solid #e6e9e1;background:#fffefa;color:#697b6c;border-radius:99px;padding:8px 12px;font-size:10px;cursor:pointer}.suggestion:hover{background:#edf2eb}.result-content{display:none}.result-content.visible{display:block}.result-head{padding:30px 34px 25px;background:linear-gradient(120deg,#edf2eb,#f6f4eb);position:relative;overflow:hidden}.result-head:after{content:'旅';position:absolute;right:25px;top:-37px;font-family:'Noto Serif JP';font-size:170px;color:#31584409;pointer-events:none}.result-label{font-size:10px;letter-spacing:.18em;font-weight:700;color:#819180}.result-title{font-family:'Noto Serif JP';font-size:31px;line-height:1.4;font-weight:600;margin:10px 0 7px;position:relative;z-index:1}.result-subtitle{color:#738076;font-size:12px;margin:0;position:relative;z-index:1}.result-intro{color:#58685c;line-height:1.9;font-size:12px;max-width:610px;margin:17px 0 0;position:relative;z-index:1}.result-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:15px;position:relative;z-index:1}.meta-pill{background:#ffffffb5;border:1px solid #e5e9e2;border-radius:99px;padding:6px 10px;color:#66776b;font-size:10px}.result-actions{display:flex;gap:8px;margin-top:20px;position:relative;z-index:1}.small-action{border:1px solid #dce3da;background:#fffefaad;border-radius:8px;padding:8px 11px;color:#55685b;font-size:10px}.small-action:hover{background:white}.section{padding:25px 34px;border-top:1px solid #eeeee7}.section-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px;font-family:'Noto Serif JP';font-size:17px;font-weight:600}.section-title small{font:10px 'DM Sans','Noto Sans JP';letter-spacing:.08em;color:#a0a69e}.day-block{margin-bottom:21px}.day-block:last-child{margin-bottom:0}.day-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:13px}.day-number{width:35px;height:35px;flex:0 0 35px;border-radius:50%;display:grid;place-items:center;background:#eaf0e9;color:var(--green);font-family:'Noto Serif JP';font-size:12px}.day-name{font-family:'Noto Serif JP';font-weight:600;font-size:14px;margin:0 0 4px}.day-area{font-size:10px;color:#8a958d}.day-highlights{font-size:10px;color:#6b796e;margin-top:5px}.timeline{margin-left:17px;padding-left:29px;border-left:1px solid #e2e8e1}.stop{position:relative;padding:0 0 17px}.stop:last-child{padding-bottom:2px}.stop:before{content:'';position:absolute;left:-34px;top:4px;width:9px;height:9px;border:2px solid #9db39f;background:#fffefa;border-radius:50%}.stop-time{font-size:10px;color:#8e9a91;font-weight:600;letter-spacing:.04em}.stop-title{font-size:12px;font-weight:700;color:#34493c;margin:4px 0}.stop-desc{margin:0;color:#79847c;font-size:10px;line-height:1.8}.stop-foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:5px;color:#88938a;font-size:9px}.stop-foot a{color:#64816a;text-decoration:none}.stop-foot a:hover{text-decoration:underline}.cost{color:#74866f}.budget-section{background:#fbfbf8}.budget-total{font-family:'Noto Serif JP';font-size:25px;font-weight:600;color:#375b49}.budget-total small{font:10px 'Noto Sans JP';color:#90998f;margin-left:5px}.budget-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:15px}.budget-item{padding:12px 10px;border:1px solid #e9ebe5;border-radius:9px;background:white}.budget-item span{display:block;color:#929b92;font-size:9px;margin-bottom:6px}.budget-item b{font-size:11px;font-weight:600;color:#45584a}.budget-note{color:#909a91;font-size:10px;line-height:1.8;margin:13px 0 0}.tip-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}.tip-list li{display:flex;gap:10px;color:#69776d;font-size:11px;line-height:1.8}.tip-list li:before{content:'✳';color:#91a58e}.notice{padding:0 34px 22px;color:#9ba39b;font-size:9px;line-height:1.8}.error-box{margin:18px 0;padding:13px 15px;border:1px solid #f1d8cf;background:#fff8f4;border-radius:9px;color:#a75d47;font-size:11px;line-height:1.8}.spinner{width:15px;height:15px;border:2px solid #ffffff66;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}footer{border-top:1px solid #e7e8e0;padding:20px 0 30px;color:#a0a79f;font-size:10px;display:flex;justify-content:space-between}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:920px){.wrap{padding:0 24px}.workspace{grid-template-columns:320px minmax(0,1fr);gap:17px}.form-card{padding:20px}.section,.result-head{padding-left:25px;padding-right:25px}.notice{padding-left:25px;padding-right:25px}.budget-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:720px){.wrap{padding:0 16px}.topbar{height:64px}.top-note{font-size:9px}.hero{padding:32px 0 23px;align-items:flex-start}.hero h1{font-size:34px}.hero p{font-size:11px}.hero-stamp{display:none}.workspace{grid-template-columns:1fr;gap:16px;padding-bottom:48px}.form-card{position:static;padding:20px}.result-card,.result-empty{min-height:400px}.result-head{padding:25px 21px 22px}.result-title{font-size:27px}.section{padding:22px 21px}.notice{padding:0 21px 20px}.budget-grid{grid-template-columns:repeat(3,1fr)}.budget-item{padding:10px 8px}.budget-item b{font-size:10px}.empty-title{font-size:20px}footer{font-size:9px}}
+    @media(max-width:390px){.two-col{gap:8px}.form-card{padding:17px}.result-meta{gap:6px}.meta-pill{font-size:9px}.budget-grid{grid-template-columns:repeat(2,1fr)}}
+    @media print{body{background:white}.wrap{max-width:none;padding:0}.topbar,.hero,.form-card,.result-actions,footer{display:none!important}.workspace{display:block;padding:0}.result-card{border:0;box-shadow:none}.result-content{display:block!important}.result-head{background:white;padding:15px 0}.section{padding:16px 0;break-inside:avoid}.notice{padding:0}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="旅の余白 トップ"><span class="brand-mark">余</span><span class="brand-name">旅の余白</span></a>
+      <div class="top-note">YOUR NEXT JOURNEY, MADE FOR YOU</div>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div><div class="eyebrow">A LITTLE SPACE FOR YOUR NEXT TRIP</div><h1>旅のかたちは、<br><em>あなたの中に。</em></h1><p>気分や好みを伝えるだけ。まだ知らない景色に出会う旅を、AIと一緒につくりましょう。</p></div>
+        <div class="hero-stamp"><span class="spark">✳</span> 行き先が決まっていなくても大丈夫</div>
+      </section>
+      <div class="workspace">
+        <form class="form-card" id="planner-form">
+          <div class="form-heading"><h2>旅のことを教えてください</h2><span class="required-note">＊ 必須</span></div>
+          <div class="field"><div class="label-row"><label class="label" for="destination">行きたい場所</label><span class="optional">空欄ならAIが提案</span></div><input id="destination" name="destination" placeholder="例：金沢、瀬戸内、まだ決めていない"></div>
+          <div class="field"><div class="label-row"><label class="label" for="origin">出発地</label><span class="optional">任意</span></div><input id="origin" name="origin" placeholder="例：東京"></div>
+          <div class="two-col">
+            <div class="field"><div class="label-row"><label class="label" for="days">旅行日数 ＊</label></div><div class="input-wrap"><input id="days" name="days" type="number" min="1" max="10" value="2" required><span class="input-suffix">日間</span></div></div>
+            <div class="field"><div class="label-row"><label class="label" for="budget">予算 ＊</label></div><div class="input-wrap"><input id="budget" name="budget" type="number" min="5000" max="5000000" step="5000" value="50000" required><span class="input-suffix">円〜</span></div></div>
+          </div>
+          <div class="two-col">
+            <div class="field"><div class="label-row"><label class="label" for="companion">誰と行く？</label></div><select id="companion" name="companion"><option>ひとり</option><option selected>友人</option><option>パートナー</option><option>家族（子ども連れ）</option><option>家族（大人）</option></select></div>
+            <div class="field"><div class="label-row"><label class="label" for="travelerCount">旅行人数</label></div><div class="input-wrap"><input id="travelerCount" name="travelerCount" type="number" min="1" max="12" value="2" required><span class="input-suffix">人</span></div></div>
+          </div>
+          <div class="field"><div class="label-row"><label class="label" for="month">旅行時期</label><span class="optional">任意</span></div><input id="month" name="month" type="month"></div>
+          <div class="field"><div class="label-row"><span class="label">どんな旅にしたい？</span><span class="optional">複数選択</span></div><div class="themes">
+            <label class="theme"><input type="checkbox" name="interest" value="自然・絶景"><span>自然・絶景</span></label>
+            <label class="theme"><input type="checkbox" name="interest" value="食べ歩き"><span>食べ歩き</span></label>
+            <label class="theme"><input type="checkbox" name="interest" value="歴史・文化"><span>歴史・文化</span></label>
+            <label class="theme"><input type="checkbox" name="interest" value="写真映え"><span>写真映え</span></label>
+            <label class="theme"><input type="checkbox" name="interest" value="温泉・癒やし"><span>温泉・癒やし</span></label>
+            <label class="theme"><input type="checkbox" name="interest" value="カフェ・街歩き"><span>カフェ・街歩き</span></label>
+          </div></div>
+          <div class="field"><div class="label-row"><label class="label" for="pace">旅のペース</label></div><select id="pace" name="pace"><option value="ゆったり">ゆったり、余白多め</option><option value="ほどよく" selected>ほどよく満喫</option><option value="アクティブ">アクティブにたくさん巡る</option></select></div>
+          <button class="submit" id="submit-button" type="submit"><span>わたしの旅をつくる</span><span class="arrow">↗</span></button>
+          <p class="privacy">入力した条件はプラン作成のためにのみ使われます</p>
+        </form>
+        <section class="result-card" aria-live="polite" aria-label="旅行プラン">
+          <div class="result-empty" id="empty-state">
+            <div class="landscape" aria-hidden="true"><span class="sun"></span><span class="hill"></span><span class="hill two"></span><span class="hill three"></span><span class="path"></span></div>
+            <div class="empty-kicker">YOUR JOURNEY STARTS HERE</div><h2 class="empty-title">まだ見ぬ景色が、<br>あなたを待っています。</h2>
+            <p class="empty-copy">左側のフォームに旅の好みを入力すると、<br>日程や予算に合わせたプランをご提案します。</p>
+            <div class="suggestions"><button class="suggestion" type="button" data-destination="京都">古都で文化に触れる</button><button class="suggestion" type="button" data-destination="瀬戸内">島と海をめぐる</button><button class="suggestion" type="button" data-destination="長野">山の自然に癒やされる</button></div>
+          </div>
+          <div class="result-content" id="result-content"></div>
+        </section>
+      </div>
+    </main>
+    <footer><span>旅の余白 — あなたらしい旅をつくる</span><span>Made for the way you wander.</span></footer>
+  </div>
+  <script>
+    const form = document.querySelector('#planner-form');
+    const button = document.querySelector('#submit-button');
+    const empty = document.querySelector('#empty-state');
+    const result = document.querySelector('#result-content');
+    const yen = value => `¥${Number(value || 0).toLocaleString('ja-JP')}`;
+    const el = (tag, cls, value) => { const node = document.createElement(tag); if (cls) node.className = cls; if (value !== undefined) node.textContent = value; return node; };
+
+    function makePlan(plan) {
+      const fragment = document.createDocumentFragment();
+      const head = el('header', 'result-head');
+      head.append(el('div', 'result-label', 'YOUR PERSONAL JOURNEY'));
+      head.append(el('h2', 'result-title', plan.destination));
+      head.append(el('p', 'result-subtitle', plan.subtitle));
+      head.append(el('p', 'result-intro', plan.intro));
+      const meta = el('div', 'result-meta');
+      meta.append(el('span', 'meta-pill', `${plan.days.length}日間の旅`));
+      meta.append(el('span', 'meta-pill', `こんな方に：${plan.bestFor}`));
+      head.append(meta);
+      const actions = el('div', 'result-actions');
+      const print = el('button', 'small-action', '印刷・PDF保存'); print.type = 'button'; print.addEventListener('click', () => window.print());
+      const copy = el('button', 'small-action', 'プランをコピー'); copy.type = 'button';
+      copy.addEventListener('click', async () => {
+        const text = `${plan.destination}｜${plan.subtitle}\n\n${plan.days.map(day => `【${day.day}日目 ${day.title}】\n${day.items.map(item => `${item.time} ${item.title}：${item.description}（${item.transit}）`).join('\n')}`).join('\n\n')}\n\n予算目安：${yen(plan.budget.total)}`;
+        try { await navigator.clipboard.writeText(text); copy.textContent = 'コピーしました'; setTimeout(() => copy.textContent = 'プランをコピー', 1800); }
+        catch { copy.textContent = 'コピーできませんでした'; }
+      });
+      actions.append(print, copy); head.append(actions); fragment.append(head);
+
+      const schedule = el('section', 'section');
+      const scheduleTitle = el('h3', 'section-title'); scheduleTitle.append(document.createTextNode('旅のスケジュール'), el('small', '', 'THE ITINERARY')); schedule.append(scheduleTitle);
+      for (const day of plan.days) {
+        const block = el('article', 'day-block');
+        const dayHead = el('div', 'day-head'); dayHead.append(el('div', 'day-number', String(day.day).padStart(2, '0')));
+        const dayInfo = el('div'); dayInfo.append(el('h4', 'day-name', day.title), el('div', 'day-area', day.area));
+        if (day.highlights) dayInfo.append(el('div', 'day-highlights', day.highlights));
+        dayHead.append(dayInfo); block.append(dayHead);
+        const timeline = el('div', 'timeline');
+        for (const item of day.items) {
+          const stop = el('div', 'stop'); stop.append(el('div', 'stop-time', item.time), el('div', 'stop-title', item.title), el('p', 'stop-desc', item.description));
+          const foot = el('div', 'stop-foot');
+          if (item.transit) foot.append(el('span', '', `↗ ${item.transit}`));
+          if (item.costYen > 0) foot.append(el('span', 'cost', `目安 ${yen(item.costYen)} / 人`));
+          if (item.type === 'spot') { const map = document.createElement('a'); map.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.title)}`; map.target = '_blank'; map.rel = 'noopener noreferrer'; map.textContent = '地図を見る ↗'; foot.append(map); }
+          if (foot.childNodes.length) stop.append(foot);
+          timeline.append(stop);
+        }
+        block.append(timeline); schedule.append(block);
+      }
+      fragment.append(schedule);
+
+      const budget = plan.budget;
+      const budgetSection = el('section', 'section budget-section');
+      const budgetTitle = el('h3', 'section-title'); budgetTitle.append(document.createTextNode('予算の目安'), el('small', '', 'ESTIMATED BUDGET'));
+      budgetSection.append(budgetTitle);
+      const total = el('div', 'budget-total', yen(budget.total)); total.append(el('small', '', '旅行全体の概算')); budgetSection.append(total);
+      const grid = el('div', 'budget-grid');
+      for (const [label, value] of [['交通費', budget.transport], ['宿泊費', budget.lodging], ['食事', budget.food], ['体験・入場', budget.activities], ['その他', budget.other]]) {
+        const item = el('div', 'budget-item'); item.append(el('span', '', label), el('b', '', yen(value))); grid.append(item);
+      }
+      budgetSection.append(grid, el('p', 'budget-note', budget.note)); fragment.append(budgetSection);
+
+      if (plan.tips?.length) {
+        const tips = el('section', 'section'); const title = el('h3', 'section-title'); title.append(document.createTextNode('出発前のひとこと'), el('small', '', 'A FEW GOOD TIPS')); tips.append(title);
+        const list = el('ul', 'tip-list'); for (const tip of plan.tips) list.append(el('li', '', tip)); tips.append(list); fragment.append(tips);
+      }
+      fragment.append(el('p', 'notice', '※ 料金・営業時間・交通状況は目安です。お出かけ前に各施設・交通機関の公式情報をご確認ください。'));
+      return fragment;
+    }
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const payload = Object.fromEntries(data.entries());
+      payload.interests = data.getAll('interest');
+      payload.days = Number(payload.days); payload.budget = Number(payload.budget);
+      button.disabled = true;
+      button.replaceChildren(el('span', 'spinner'), document.createTextNode('旅のプランを考えています…'));
+      result.classList.remove('visible'); result.replaceChildren(); empty.hidden = false;
+      try {
+        const response = await fetch('/api/plan', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'プランを作成できませんでした。');
+        result.replaceChildren(makePlan(data.plan)); empty.hidden = true; result.classList.add('visible');
+        result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (error) {
+        empty.hidden = true; result.classList.add('visible');
+        const message = el('div', 'section'); const box = el('div', 'error-box', error.message); message.append(box);
+        const retry = el('button', 'small-action', 'もう一度試す'); retry.type = 'button'; retry.addEventListener('click', () => form.requestSubmit()); message.append(retry); result.replaceChildren(message);
+      } finally {
+        button.disabled = false; button.replaceChildren(el('span', '', 'わたしの旅をつくる'), el('span', 'arrow', '↗'));
+      }
+    });
+    document.querySelectorAll('.suggestion').forEach(chip => chip.addEventListener('click', () => {
+      document.querySelector('#destination').value = chip.dataset.destination;
+      document.querySelector('#destination').focus();
+    }));
+  </script>
+</body>
+</html>
